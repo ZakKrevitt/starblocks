@@ -1,0 +1,58 @@
+{
+  "name": "playset",
+  "version": "0.1.0",
+  "description": "Open-source 3D shot builder and AI video pre-visualization studio powered by Three.js and OpenRouter.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/lib/index.d.ts",
+      "import": "./dist/lib/index.mjs"
+    },
+    "./server": {
+      "types": "./dist/lib/server.d.ts",
+      "import": "./dist/lib/server.mjs"
+    },
+    "./styles.css": "./dist/lib/styles.css"
+  },
+  "files": [
+    "dist",
+    "examples",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "prepare": "npm run build",
+    "build": "node scripts/build.mjs && tsc -p tsconfig.build.json",
+    "dev": "npm run build && node --env-file-if-exists=.env dist/app/server.mjs",
+    "start": "node --env-file-if-exists=.env dist/app/server.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "check": "npm run typecheck && npm run build && npm test"
+  },
+  "dependencies": {
+    "@radix-ui/react-select": "^2.4.4",
+    "@radix-ui/react-switch": "^1.4.4",
+    "fix-webm-duration": "1.0.6",
+    "geist": "^1.9.2",
+    "lucide-react": "^1.42.0",
+    "motion": "^14.0.0",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "three": "^0.186.0",
+    "three-mesh-bvh": "0.9.18",
+    "zod": "^4.5.4"
+  },
+  "devDependencies": {
+    "@types/node": "^26.4.1",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.7",
+    "@types/three": "^0.186.0",
+    "esbuild": "0.28.2",
+    "typescript": "^6.0.3",
+    "vitest": "^5.0.0"
+  }
+}

@@ -1,0 +1,489 @@
+/* Play mode: the stage and its touch controls. Arc tokens only. */
+.stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  outline: none;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.stage:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.status,
+.error {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-3);
+  margin: 0;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: var(--text-compact);
+  pointer-events: none;
+}
+.error {
+  color: var(--danger, var(--text));
+}
+.stick {
+  position: absolute;
+  left: var(--space-5);
+  bottom: var(--space-5);
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--surface) 38%, transparent);
+  border: 1px solid color-mix(in srgb, var(--surface) 70%, transparent);
+  display: grid;
+  place-items: center;
+  touch-action: none;
+}
+.knob {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: var(--shadow-raised);
+  pointer-events: none;
+}
+.jump {
+  position: absolute;
+  right: var(--space-5);
+  bottom: var(--space-5);
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--surface) 70%, transparent);
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--text-compact);
+  font-weight: 500;
+  touch-action: none;
+}
+.jump:active {
+  background: var(--surface);
+}
+.hint {
+  margin: 0;
+}
+/* Keep the initial shot visible while offering keyboard or touch control. */
+.start {
+  position: absolute;
+  inset: auto 0 var(--space-4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding-inline: var(--space-3);
+  pointer-events: none;
+}
+.start button {
+  pointer-events: auto;
+}
+.controlsGuide {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--text-compact);
+  background: var(--surface);
+  color: var(--text-secondary);
+  border-radius: var(--radius-control);
+  max-width: 44ch;
+}
+/* One hint once play starts: the character is yours. Top centre, clear of the stick and status. */
+.inControl {
+  position: absolute;
+  top: var(--space-3);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  max-width: calc(100% - 2 * var(--space-3));
+  padding: var(--space-1) var(--space-1) var(--space-1) var(--space-3);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--text);
+  font-size: var(--text-compact);
+  box-shadow: var(--shadow-raised);
+}
+.hintClose {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.hintClose:hover {
+  color: var(--text);
+}
+/* Phones have the stick and Jump on the stage instead of keys. */
+@media (pointer: coarse) {
+  .hint {
+    display: none;
+  }
+}
+.recording {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.preview {
+  width: 100%;
+  border-radius: var(--radius-control);
+  background: var(--surface-muted);
+}
+/* A shared play link: a bar over the full-window stage. */
+.share {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100dvh;
+  background: var(--bg);
+}
+.bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--border);
+}
+.title {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  font-size: var(--text-base);
+  font-weight: 500;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.shareStage {
+  min-height: 0;
+}
+@media (max-width: 640px) {
+  .bar .hint {
+    display: none;
+  }
+}
+/* Stage's steps in the controls column: Play, Film, Render. */
+.step {
+  margin: var(--space-2) 0 0;
+  font-size: var(--text-base);
+  font-weight: 500;
+  letter-spacing: var(--tracking-title, -0.02em);
+}
+.step:first-child {
+  margin-top: 0;
+}
+.describe {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+}
+.describe textarea {
+  min-height: 3.2em;
+}
+@media (max-width: 650px) {
+  .describe {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.props {
+  display: grid;
+  gap: var(--space-2);
+}
+.props > p {
+  margin: 0;
+}
+.propList {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.propRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: 36px;
+}
+.tools {
+  display: grid;
+  gap: var(--space-3);
+}
+.tools > p {
+  margin: 0;
+}
+.openIn {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.filmRow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+/* Stage 2: change the scene by asking, or the selected object by hand. */
+.edit {
+  display: grid;
+  gap: var(--space-3);
+}
+.edit > p {
+  margin: 0;
+}
+.ask {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: var(--space-3);
+}
+.ask > :last-child {
+  margin-bottom: 26px;
+}
+.selectedHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.monitor,
+.inspector,
+.fields,
+.panelBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--space-4);
+  min-width: 0;
+}
+.monitor {
+  gap: var(--space-3);
+  container-type: inline-size;
+}
+.toolbar,
+.history,
+.transport {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-compact);
+}
+.toolbar h2 {
+  font-size: var(--text-lg);
+  font-weight: 500;
+  margin: 0 auto 0 0;
+  letter-spacing: var(--tracking-title);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-wrap: nowrap;
+}
+.toolbar .icon {
+  padding: 0;
+  width: 40px;
+  flex: none;
+}
+.transport {
+  flex-wrap: wrap;
+  min-height: 44px;
+}
+.transport progress {
+  accent-color: var(--danger);
+  min-width: 40px;
+  flex: 1;
+}
+.transport .summary {
+  font-variant-numeric: tabular-nums;
+}
+.picture {
+  position: relative;
+  display: grid;
+  place-items: center;
+  container-type: size;
+  height: min(56.25cqw, calc(100dvh - 11rem));
+  background: var(--surface-muted);
+  border-radius: var(--radius-control);
+  overflow: hidden;
+  isolation: isolate;
+}
+.picture:is([data-shape='9:16'], [data-shape='1:1'], [data-plan]) {
+  height: clamp(340px, 63dvh, calc(100dvh - 11rem));
+}
+.monitor[data-expanded] .picture {
+  height: calc(100dvh - 11rem);
+}
+.frame {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+}
+.frame .stage canvas {
+  max-height: none;
+}
+.thirds {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.thirds::before,
+.thirds::after {
+  position: absolute;
+  content: '';
+  inset: 33.333% 0;
+  border-block: 1px solid rgb(255 255 255 / 0.72);
+}
+.thirds::after {
+  inset: 0 33.333%;
+  border: 0;
+  border-inline: 1px solid rgb(255 255 255 / 0.72);
+}
+.panelBody {
+  padding: var(--space-1);
+  margin: calc(-1 * var(--space-1));
+}
+.fields[inert] {
+  opacity: 0.62;
+}
+.fields p,
+.edit p,
+.selectedHead h3 {
+  margin: 0;
+}
+.selectedHead h3 {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.fields > *,
+.filmRow > *,
+.measures > *,
+.addRow > * {
+  min-width: 0;
+}
+.history {
+  color: var(--text-secondary);
+  gap: var(--space-1);
+}
+.history button {
+  padding-inline: var(--space-2);
+}
+.measures {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3) var(--space-2);
+}
+.measures > :last-child {
+  grid-column: span 2;
+}
+.measures input {
+  padding-inline: var(--space-2);
+  font-variant-numeric: tabular-nums;
+}
+.nudges {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--space-1);
+}
+.nudges button {
+  padding: 0;
+}
+.map {
+  height: 100%;
+  width: 100%;
+  touch-action: none;
+}
+.map rect[data-object] {
+  cursor: grab;
+}
+.map rect[data-object]:active {
+  cursor: grabbing;
+}
+.addRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: var(--space-2);
+}
+.preview {
+  max-height: 40dvh;
+  object-fit: contain;
+}
+@media (min-width: 901px) {
+  .panelBody {
+    max-height: clamp(420px, calc(100dvh - 22rem), 52rem);
+    overflow-y: auto;
+    padding-right: var(--space-3);
+    scrollbar-width: thin;
+  }
+}
+@container (max-width: 560px) {
+  .toolbar h2 {
+    font-size: var(--text-base);
+  }
+  .start {
+    inset: auto 0 var(--space-2);
+    padding-inline: var(--space-2);
+  }
+  .controlsGuide {
+    font-size: var(--text-xs);
+    padding: var(--space-2);
+  }
+  .inControl {
+    width: max-content;
+    max-width: 94%;
+    font-size: var(--text-xs);
+    top: var(--space-2);
+  }
+  .stick {
+    width: 88px;
+    height: 88px;
+    bottom: var(--space-3);
+    left: var(--space-3);
+  }
+  .jump {
+    bottom: var(--space-3);
+    right: var(--space-3);
+  }
+  .transport {
+    gap: var(--space-1);
+  }
+  .transport .summary {
+    padding-inline: var(--space-1);
+    font-size: var(--text-xs);
+  }
+  .toolbar {
+    gap: var(--space-1);
+  }
+  .toolbar .icon {
+    width: 36px;
+  }
+}
+@media (max-width: 900px) {
+  .monitor {
+    gap: var(--space-2);
+  }
+  .picture,
+  .picture:is([data-shape='9:16'], [data-shape='1:1'], [data-plan]) {
+    height: min(56.25cqw, max(150px, calc(50dvh - 9.5rem)));
+  }
+  .picture:is([data-shape='9:16'], [data-shape='1:1'], [data-plan]) {
+    height: max(165px, calc(50dvh - 9.5rem));
+  }
+  .monitor[data-expanded] .picture {
+    height: calc(100dvh - var(--app-bar-height, 0px) - 10rem);
+  }
+}
