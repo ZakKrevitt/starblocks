@@ -72,6 +72,7 @@ const libClient = await build({
   jsx: 'automatic',
   target: ['es2022', 'chrome108', 'safari16'],
   format: 'esm',
+  banner: { js: "'use client';" },
   loader: { '.woff2': 'dataurl' },
   external: [
     'react',
