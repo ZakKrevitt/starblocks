@@ -15,7 +15,7 @@ export function draftLook(plan: Pick<Plan, 'name' | 'summary' | 'time_of_day'> |
   return draftAppearance(plan, character) + ' Keep the camera move, the layout and the timing of the clip exactly.';
 }
 
-/** PlaySet handles performance separately so the look can be edited without locking the poses. */
+/** StarBlocks handles performance separately so the look can be edited without locking the poses. */
 export function draftAppearance(plan: Pick<Plan, 'name' | 'summary' | 'time_of_day'> | null, character: string, placement = 'at the centre of the frame') {
   const place = (plan?.summary || plan?.name || 'The place in the clip').trim().replace(/\.$/, '');
   const who = character && character !== 'A person' ? character : 'a person';
@@ -23,8 +23,8 @@ export function draftAppearance(plan: Pick<Plan, 'name' | 'summary' | 'time_of_d
   return `${place.charAt(0).toUpperCase()}${place.slice(1)}${time}, with ${who} ${placement}. Use natural light and lifelike materials for the set and character.`;
 }
 
-/** A downloaded take's file name, by local time: playset-take-2026-11-24-1432.mp4. */
+/** A downloaded take's file name, by local time: starblocks-take-2026-11-24-1432.mp4. */
 export function takeFileName(at: Date, ext: 'mp4' | 'webm') {
   const two = (n: number) => String(n).padStart(2, '0');
-  return `playset-take-${at.getFullYear()}-${two(at.getMonth() + 1)}-${two(at.getDate())}-${two(at.getHours())}${two(at.getMinutes())}.${ext}`;
+  return `starblocks-take-${at.getFullYear()}-${two(at.getMonth() + 1)}-${two(at.getDate())}-${two(at.getHours())}${two(at.getMinutes())}.${ext}`;
 }

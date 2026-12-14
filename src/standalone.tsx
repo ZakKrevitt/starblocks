@@ -1,4 +1,4 @@
 import { createRoot } from 'react-dom/client';
-import { PlaySetEditor } from './editor/editor';
+import { StarBlocksEditor } from './editor/editor';
 
-createRoot(document.getElementById('root')!).render(<PlaySetEditor syncDocumentTheme />);
+createRoot(document.getElementById('root')!).render(<StarBlocksEditor syncDocumentTheme />);

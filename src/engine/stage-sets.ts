@@ -109,7 +109,7 @@ export function insertProp(plan: Plan, look: StageLook, source: Asset | SceneObj
   const a = typeof source === 'string' ? ASSETS[source] : source;
   const result = applyEdits(plan, look, [{ op: 'add', label: a.label, category: 'prop', x, y, w: a.w, h: a.h, d: a.d, rot }]);
   const item = result.plan.objects.at(-1)!;
-  if (typeof source === 'string') item.asset = 'playset_' + source;
+  if (typeof source === 'string') item.asset = 'starblocks_' + source;
   else Object.assign(item, source, { id: item.id, x: item.x, y: item.y });
   return result.plan;
 }
@@ -138,7 +138,7 @@ export function starterSet(spec: SetSpec) {
     });
     plan = applyEdits(plan, look, ops).plan;
     spec.items.forEach(([type], i) => {
-      plan.objects[i].asset = 'playset_' + type;
+      plan.objects[i].asset = 'starblocks_' + type;
     });
   }
   return {

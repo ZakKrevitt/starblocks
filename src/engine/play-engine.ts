@@ -35,7 +35,7 @@ import {
 } from './play-physics';
 import { geometryFor, placePrimitive, unitGeometries } from './rig-meshes';
 
-// PlaySet 3D stage engine: a Three.js loop that renders a procedural set, drops a
+// StarBlocks 3D stage engine: a Three.js loop that renders a procedural set, drops a
 // character rig into it, and hands over camera and movement controls using kinematic
 // capsule physics in play-physics.ts. Plain TypeScript with no React dependency.
 
@@ -654,7 +654,7 @@ export class PlayEngine {
       if (this.paused || this.layout || !keys.has(e.code) || e.defaultPrevented || isTyping(e.target) || e.metaKey || e.ctrlKey || e.altKey) return;
       if (!this.host.isConnected || this.host.getBoundingClientRect().height === 0) return;
       if (e.target instanceof HTMLElement && e.target !== this.host && e.target !== document.body) {
-        const toolbar = e.target.closest('[data-playset] button:not([role])');
+        const toolbar = e.target.closest('[data-starblocks] button:not([role])');
         if (!toolbar || e.code === 'Space' || e.target.closest('dialog, [role=menu], [role=listbox]')) return;
       }
       e.preventDefault();

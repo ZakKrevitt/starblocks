@@ -1,11 +1,11 @@
 export {
-  createPlaySetHandler,
-  createPlaySetServer,
+  createStarBlocksHandler,
+  createStarBlocksServer,
   normalizeClip,
   Spend,
   storyboardFrames,
-  type PlaySetHandler,
-  type PlaySetServerConfig,
+  type StarBlocksHandler,
+  type StarBlocksServerConfig,
 } from './backend/server';
 export { artRequest, imageCatalog, imageQuote, inlineImage, normalizeImage } from './backend/references';
 export { buildOpenRouterInput, priceOpenRouter, type OpenRouterModel } from './openrouter/video';

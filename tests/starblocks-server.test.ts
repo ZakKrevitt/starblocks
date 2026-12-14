@@ -4,7 +4,7 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { createPlaySetHandler, createPlaySetServer } from '../src/backend/server';
+import { createStarBlocksHandler, createStarBlocksServer } from '../src/backend/server';
 
 const origin = 'http://localhost:3000';
 const key = 'sk-or-v1-test-key';
@@ -101,10 +101,10 @@ async function withServer(server: ReturnType<typeof createServer>, fn: (base: st
   }
 }
 
-describe('PlaySet open-source server and handler', () => {
+describe('StarBlocks open-source server and handler', () => {
   it('runs in 3D-only mode without an OpenRouter key and serves compressed HTML with SHA-256 CSP', async () => {
     const html = '<!doctype html><html><head></head><body><script>window.__ok=1;</script></body></html>'.repeat(20);
-    const server = createPlaySetServer({
+    const server = createStarBlocksServer({
       origin,
       page: Buffer.from(html),
     });
@@ -126,7 +126,7 @@ describe('PlaySet open-source server and handler', () => {
   it('supports personal unlimited OpenRouter keys on localhost using inline base64 references and accepts 127.0.0.1 alias', async () => {
     const submitBodies: Record<string, unknown>[] = [];
     const { fetcher } = makeFetcher({ limit: null, limitRemaining: null, submitBodies });
-    const server = createPlaySetServer({
+    const server = createStarBlocksServer({
       openRouterApiKey: key,
       origin: 'http://localhost:3000',
       fetcher,
@@ -193,10 +193,10 @@ describe('PlaySet open-source server and handler', () => {
 
   it('mounts cleanly under basePath in an existing Node HTTP server and ignores unrelated routes', async () => {
     const { fetcher } = makeFetcher({ keyStatus: 401 });
-    const handler = createPlaySetHandler({
+    const handler = createStarBlocksHandler({
       openRouterApiKey: 'bad-key',
       origin,
-      basePath: '/api/playset',
+      basePath: '/api/starblocks',
       fetcher,
     });
     const hostServer = createServer(async (req, res) => {
@@ -211,8 +211,8 @@ describe('PlaySet open-source server and handler', () => {
       const hostRes = await fetch(base + '/health');
       expect(await hostRes.json()).toEqual({ host: true });
 
-      // Mounted PlaySet route handles /api/playset/quote and reports rejected key clearly.
-      const quoteRes = await fetch(base + '/api/playset/quote', {
+      // Mounted StarBlocks route handles /api/starblocks/quote and reports rejected key clearly.
+      const quoteRes = await fetch(base + '/api/starblocks/quote', {
         method: 'POST',
         headers: { origin, 'content-type': 'application/json' },
         body: JSON.stringify({ model: 'alibaba/happywan', seconds: 5, aspect: '16:9', resolution: '720p', audio: false }),
@@ -224,7 +224,7 @@ describe('PlaySet open-source server and handler', () => {
   });
 
   it('enforces optional per-user render caps, strips Authorization on cross-origin redirects, and persists jobs across restarts', async () => {
-    const dir = mkdtempSync(join(tmpdir(), 'playset-oss-'));
+    const dir = mkdtempSync(join(tmpdir(), 'starblocks-oss-'));
     const ledgerFile = join(dir, 'limits.sqlite');
     const redirectTarget = 'https://cdn.example.org/rendered.mp4';
     const { fetcher, authHeadersSeen } = makeFetcher({ onContentRedirect: redirectTarget });
@@ -233,7 +233,7 @@ describe('PlaySet open-source server and handler', () => {
     const action = hex64('2');
 
     try {
-      const server1 = createPlaySetServer({
+      const server1 = createStarBlocksServer({
         openRouterApiKey: key,
         origin,
         ledgerFile,
@@ -265,7 +265,7 @@ describe('PlaySet open-source server and handler', () => {
         });
         expect(r1.status).toBe(202);
         const cookie = r1.headers.get('set-cookie')?.split(';')[0] ?? '';
-        expect(cookie).toMatch(/^playset-quota=/);
+        expect(cookie).toMatch(/^starblocks-quota=/);
 
         // Wait for completion so the cross-origin redirect executes.
         let done = false;
@@ -298,7 +298,7 @@ describe('PlaySet open-source server and handler', () => {
       });
 
       // Restart with the same SQLite file: completed video can still be recovered by the originating tab only.
-      const server2 = createPlaySetServer({
+      const server2 = createStarBlocksServer({
         openRouterApiKey: key,
         origin,
         ledgerFile,

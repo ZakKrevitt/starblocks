@@ -1,12 +1,12 @@
-# PlaySet
+# StarBlocks
 
 Open-source 3D shot builder and AI video pre-visualization studio powered by Three.js and OpenRouter.
 
 Build a miniature 3D set in the browser, place and scale props, control a rigged character with WASD/gamepad/touch, choreograph camera moves, record a clean take, and optionally render it into finished video with OpenRouter (using your own `OPENROUTER_API_KEY`).
 
-Run it locally on your machine in two commands, or embed `<PlaySetEditor />` and `createPlaySetHandler()` directly into your own React, Next.js, or Node app.
+Run it locally on your machine in two commands, or embed `<StarBlocksEditor />` and `createStarBlocksHandler()` directly into your own React, Next.js, or Node app.
 
-## What you can do with PlaySet
+## What you can do with StarBlocks
 
 - **3D set builder:** 6 starter sets (Market street, Sculpture court, City crossing, Living room, Loading bay, Empty stage) with 23 procedural props, lighting, weather, undo/redo, orbit/top-down layout views, and an interactive 2D floor plan.
 - **Playable character direction:** Control humanoid or robotic rigs with WASD/arrows, Shift to run, Space to jump, Q/E to turn, touch joystick, or gamepad.
@@ -22,13 +22,13 @@ Run it locally on your machine in two commands, or embed `<PlaySetEditor />` and
 - **FFmpeg** on your `PATH` (required only for AI rendering; 3D editing and local `.webm` downloads work without FFmpeg)
   - macOS: `brew install ffmpeg`
   - Ubuntu / Debian: `sudo apt-get install ffmpeg`
-- **OpenRouter API key** (optional; leave blank to use PlaySet in 3D-only mode)
+- **OpenRouter API key** (optional; leave blank to use StarBlocks in 3D-only mode)
 
 ## Quick start: run locally
 
 ```bash
-git clone https://github.com/ZakKrevitt/playset.git
-cd playset
+git clone https://github.com/ZakKrevitt/starblocks.git
+cd starblocks
 npm install
 cp .env.example .env
 ```
@@ -55,33 +55,33 @@ npm start
 
 ## Embed into your own app
 
-PlaySet exposes three clean package entry points:
+StarBlocks exposes three clean package entry points:
 
-- `playset`: React `<PlaySetEditor />` component plus set, prop, and camera definitions.
-- `playset/styles.css`: Scoped stylesheet (all styles are scoped under `.playset-root` so they do not leak into your app's layout or theme).
-- `playset/server`: Node HTTP handler (`createPlaySetHandler`) and standalone server (`createPlaySetServer`).
+- `starblocks`: React `<StarBlocksEditor />` component plus set, prop, and camera definitions.
+- `starblocks/styles.css`: Scoped stylesheet (all styles are scoped under `.starblocks-root` so they do not leak into your app's layout or theme).
+- `starblocks/server`: Node HTTP handler (`createStarBlocksHandler`) and standalone server (`createStarBlocksServer`).
 
 ### 1. Install from GitHub
 
 ```bash
-npm install github:ZakKrevitt/playset
+npm install github:ZakKrevitt/starblocks
 ```
 
-After installing, build the package if your package manager does not run lifecycle builds, or install directly from a local clone (`npm install ../playset`).
+After installing, build the package if your package manager does not run lifecycle builds, or install directly from a local clone (`npm install ../starblocks`).
 
 ### 2. Mount the React editor
 
 ```tsx
 'use client';
 
-import { PlaySetEditor } from 'playset';
-import 'playset/styles.css';
+import { StarBlocksEditor } from 'starblocks';
+import 'starblocks/styles.css';
 
 export default function StudioPage() {
   return (
     <div style={{ height: '100vh' }}>
-      <PlaySetEditor
-        apiBase="/api/playset"
+      <StarBlocksEditor
+        apiBase="/api/starblocks"
         defaultTheme="dark"
         onClipReady={(clip) => console.log('Take recorded:', clip.seconds, 's')}
         onRenderComplete={(video) => console.log('Render finished:', video.url)}
@@ -98,31 +98,31 @@ Pass `apiBase={null}` if you want to embed only the 3D shot builder and handle r
 In Express or any Node HTTP server (see [examples/express-server.ts](./examples/express-server.ts)):
 
 ```ts
-import { createPlaySetHandler } from 'playset/server';
+import { createStarBlocksHandler } from 'starblocks/server';
 
-const playset = createPlaySetHandler({
+const starblocks = createStarBlocksHandler({
   openRouterApiKey: process.env.OPENROUTER_API_KEY,
   origin: 'http://localhost:3000',
-  basePath: '/api/playset',
-  ledgerFile: './.playset-data/limits.sqlite',
+  basePath: '/api/starblocks',
+  ledgerFile: './.starblocks-data/limits.sqlite',
 });
 
 // Express:
-// app.use('/api/playset', async (req, res, next) => {
-//   if (!(await playset.handle(req, res))) next();
+// app.use('/api/starblocks', async (req, res, next) => {
+//   if (!(await starblocks.handle(req, res))) next();
 // });
 ```
 
-For Next.js App Router, run the PlaySet backend handler on an internal port and forward `/api/playset/:path*` via `rewrites` in `next.config.ts`.
+For Next.js App Router, run the StarBlocks backend handler on an internal port and forward `/api/starblocks/:path*` via `rewrites` in `next.config.ts`.
 
-### `<PlaySetEditor />` props
+### `<StarBlocksEditor />` props
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `apiBase` | `string \| null` | `""` | Base path for PlaySet API routes (`/quote`, `/render`, `/reference`, `/result`). Pass `null` for 3D-only mode. |
-| `defaultTheme` | `'dark' \| 'light'` | `'dark'` | Initial theme scoped to `.playset-root`. |
+| `apiBase` | `string \| null` | `""` | Base path for StarBlocks API routes (`/quote`, `/render`, `/reference`, `/result`). Pass `null` for 3D-only mode. |
+| `defaultTheme` | `'dark' \| 'light'` | `'dark'` | Initial theme scoped to `.starblocks-root`. |
 | `syncDocumentTheme` | `boolean` | `false` | Mirror theme toggles to `document.documentElement.dataset.theme` (used in standalone mode). |
-| `brand` | `ReactNode` | PlaySet mark | Custom logo or heading in the top-left header. |
+| `brand` | `ReactNode` | StarBlocks mark | Custom logo or heading in the top-left header. |
 | `headerActions` | `ReactNode` | `undefined` | Extra buttons or links rendered in the top-right header toolbar. |
 | `className` / `style` | `string` / `CSSProperties` | `undefined` | Custom class name or inline styles on the root container. |
 | `onClipReady` | `(clip) => void` | `undefined` | Callback fired when a 3D take recording completes. |
@@ -135,29 +135,29 @@ For Next.js App Router, run the PlaySet backend handler on an internal port and 
 | `OPENROUTER_API_KEY` | empty | Your OpenRouter API key. Required for AI reference images and video renders. |
 | `PORT` | `3000` | Port to listen on. |
 | `HOST` | `127.0.0.1` | Bind address (`0.0.0.0` in Docker). |
-| `PLAYSET_ORIGIN` | `http://localhost:<PORT>` | Allowed browser origin for POST requests. Loopback `localhost` and `127.0.0.1` aliases are accepted automatically in local dev. |
-| `PLAYSET_ALLOWED_ORIGINS` | empty | Optional comma-separated list of additional allowed origins. |
-| `PLAYSET_PUBLIC_ORIGIN` | empty | Optional public HTTPS origin for short-lived `/ref/<hash>` URLs instead of base64 inline data URLs. |
-| `PLAYSET_DATA_DIR` | `./.playset-data` | Directory for the SQLite ledger (`limits.sqlite`), or `:memory:`. |
-| `PLAYSET_BUDGET_USD` | unlimited | Optional cumulative spend cap in USD across this server's ledger (useful when self-hosting a shared instance). |
-| `PLAYSET_MAX_PRICE_USD` | `3` | Maximum estimated cost in USD for a single render (plus optional generated reference). |
-| `PLAYSET_MAX_USER_RENDERS` | unlimited | Optional per-visitor video render cap (set e.g. `5` when sharing publicly). |
-| `PLAYSET_TRUST_PROXY` | `0` | Set to `1` only behind a trusted reverse proxy so rate limiting reads the rightmost `X-Forwarded-For` IP. |
+| `STARBLOCKS_ORIGIN` | `http://localhost:<PORT>` | Allowed browser origin for POST requests. Loopback `localhost` and `127.0.0.1` aliases are accepted automatically in local dev. |
+| `STARBLOCKS_ALLOWED_ORIGINS` | empty | Optional comma-separated list of additional allowed origins. |
+| `STARBLOCKS_PUBLIC_ORIGIN` | empty | Optional public HTTPS origin for short-lived `/ref/<hash>` URLs instead of base64 inline data URLs. |
+| `STARBLOCKS_DATA_DIR` | `./.starblocks-data` | Directory for the SQLite ledger (`limits.sqlite`), or `:memory:`. |
+| `STARBLOCKS_BUDGET_USD` | unlimited | Optional cumulative spend cap in USD across this server's ledger (useful when self-hosting a shared instance). |
+| `STARBLOCKS_MAX_PRICE_USD` | `3` | Maximum estimated cost in USD for a single render (plus optional generated reference). |
+| `STARBLOCKS_MAX_USER_RENDERS` | unlimited | Optional per-visitor video render cap (set e.g. `5` when sharing publicly). |
+| `STARBLOCKS_TRUST_PROXY` | `0` | Set to `1` only behind a trusted reverse proxy so rate limiting reads the rightmost `X-Forwarded-For` IP. |
 
 ## Docker
 
 ```bash
-docker build -t playset .
+docker build -t starblocks .
 docker run --rm -p 8080:8080 \
   -e OPENROUTER_API_KEY=sk-or-v1-... \
-  -e PLAYSET_ORIGIN=http://localhost:8080 \
-  -v playset-data:/data \
-  playset
+  -e STARBLOCKS_ORIGIN=http://localhost:8080 \
+  -v starblocks-data:/data \
+  starblocks
 ```
 
 ## Security and multi-user isolation
 
-If you deploy PlaySet publicly or embed it for multiple users:
+If you deploy StarBlocks publicly or embed it for multiple users:
 
 - **Per-tab isolation:** Every tab generates a 256-bit capability token and per-action idempotency key. Jobs are keyed by `SHA-256(token + ":" + action)`, so two users submitting identical scenes and prompts never see each other's outputs.
 - **Idempotent reservations:** Double-clicks and network retries reuse the same idempotency key and return the existing job without double-billing OpenRouter.

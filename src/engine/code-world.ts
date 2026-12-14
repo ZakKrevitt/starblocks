@@ -85,7 +85,7 @@ function wallPieces(wall: 'front' | 'back' | 'left' | 'right', plan: Plan, color
 export function buildCodeWorld(plan: Plan, spec: Pick<WorldSpec, 'time' | 'weather' | 'setting'>, plain = false): CodeWorld {
   const { width: W, depth: D, height: H } = plan.room;
   const outdoor = plan.setting !== 'interior';
-  const market = plan.name === 'Market street' && plan.objects.some(o=>o.asset==='playset_stall');
+  const market = plan.name === 'Market street' && plan.objects.some(o=>o.asset==='starblocks_stall');
   const wallColour = plain ? '#e5e4dd' : plan.palette[0] ?? '#a6a19a';
   const walls =
     plan.setting === 'exterior'

@@ -11,7 +11,7 @@ WORKDIR /app
 COPY --from=builder /app/dist/app/index.html /app/dist/app/server.mjs ./
 ENV HOST=0.0.0.0
 ENV PORT=8080
-ENV PLAYSET_DATA_DIR=/data
+ENV STARBLOCKS_DATA_DIR=/data
 VOLUME ["/data"]
 EXPOSE 8080
 CMD ["node", "server.mjs"]

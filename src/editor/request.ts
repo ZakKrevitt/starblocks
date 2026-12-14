@@ -26,7 +26,7 @@ export function useQuote(options: object, enabled: boolean, apiBase = '') {
         if (!ctrl.signal.aborted) setPrice({ ...q, key });
       })
       .catch(() => {
-        if (!ctrl.signal.aborted) setPrice({ key, error: 'Could not reach the PlaySet render server. Try again.' });
+        if (!ctrl.signal.aborted) setPrice({ key, error: 'Could not reach the StarBlocks render server. Try again.' });
       });
     return () => ctrl.abort();
   }, [apiBase, body, key, enabled]);

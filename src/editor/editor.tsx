@@ -107,20 +107,20 @@ function DefaultBrand() {
         <path d="M19 21v16l15-9V12Z" fill="#629aff" />
         <path d="M23 23v8l7-8Z" fill="#0d2757" />
       </svg>
-      <h1>PlaySet</h1>
+      <h1>StarBlocks</h1>
     </div>
   );
 }
 
-export type PlaySetClip = {
+export type StarBlocksClip = {
   blob: Blob;
   url: string;
   seconds: number;
   ext: string;
 };
 
-export type PlaySetEditorProps = {
-  /** Base path for the PlaySet backend API, e.g. "/api/playset". Defaults to "" (root). Pass null for 3D-only mode without AI rendering. */
+export type StarBlocksEditorProps = {
+  /** Base path for the StarBlocks backend API, e.g. "/api/starblocks". Defaults to "" (root). Pass null for 3D-only mode without AI rendering. */
   apiBase?: string | null;
   /** Initial color theme. Defaults to "dark". */
   defaultTheme?: 'dark' | 'light';
@@ -130,17 +130,17 @@ export type PlaySetEditorProps = {
   brand?: ReactNode;
   /** Optional extra controls rendered in the top-right header toolbar. */
   headerActions?: ReactNode;
-  /** Optional class name on the outer PlaySet container. */
+  /** Optional class name on the outer StarBlocks container. */
   className?: string;
-  /** Optional inline styles on the outer PlaySet container. */
+  /** Optional inline styles on the outer StarBlocks container. */
   style?: CSSProperties;
   /** Called whenever a 3D take finishes recording. */
-  onClipReady?: (clip: PlaySetClip) => void;
+  onClipReady?: (clip: StarBlocksClip) => void;
   /** Called whenever an AI video render finishes. */
   onRenderComplete?: (result: { url: string; id: string }) => void;
 };
 
-export function PlaySetEditor({
+export function StarBlocksEditor({
   apiBase = '',
   defaultTheme = 'dark',
   syncDocumentTheme = false,
@@ -150,7 +150,7 @@ export function PlaySetEditor({
   style,
   onClipReady,
   onRenderComplete,
-}: PlaySetEditorProps = {}) {
+}: StarBlocksEditorProps = {}) {
   const [log, setLog] = useState(() => startHistory(initial(0)));
   const { index, plan, look } = log.present;
   const [panel, setPanel] = useState<Tab>('Scene');
@@ -417,7 +417,7 @@ export function PlaySetEditor({
   const title = dialog === 'help' ? 'How to play' : 'Your take';
   return (
     <main
-      data-playset=""
+      data-starblocks=""
       data-theme={dark ? 'dark' : 'light'}
       data-accent="blue"
       style={style}
@@ -427,7 +427,7 @@ export function PlaySetEditor({
         if (e.detail && e.target instanceof Element && e.target.closest('button:not([role])') && !e.target.closest('dialog') && !map && !dialog)
           engine?.focus();
       }}
-      className={['playset-root', focus ? 'focused' : '', className].filter(Boolean).join(' ')}
+      className={['starblocks-root', focus ? 'focused' : '', className].filter(Boolean).join(' ')}
     >
       <header>
         {brand ?? <DefaultBrand />}

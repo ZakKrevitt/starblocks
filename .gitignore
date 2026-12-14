@@ -1,6 +1,6 @@
 node_modules/
 dist/
-.playset-data/
+.starblocks-data/
 .env
 .env.local
 .DS_Store

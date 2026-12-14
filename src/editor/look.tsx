@@ -250,7 +250,7 @@ export function Look({
             <a
               className="tool"
               href={selected.picture.url}
-              download="playset-reference.jpg"
+              download="starblocks-reference.jpg"
               aria-label="Download reference"
               title="Download reference"
             >
@@ -293,7 +293,7 @@ export function Look({
           : ready
             ? 'HappyWan will use this image with the take. Edit the description to create another look.'
             : !enabled
-              ? 'Image generation requires a configured PlaySet backend and a take of at least 2 seconds.'
+              ? 'Image generation requires a configured StarBlocks backend and a take of at least 2 seconds.'
               : (quote?.error ??
                 (selected
                   ? 'Your previous image stays selected until you update or remove it.'

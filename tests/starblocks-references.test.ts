@@ -1,10 +1,10 @@
 import { once } from 'node:events';
 import { execFileSync } from 'node:child_process';
 import { describe, expect, it } from 'vitest';
-import { createPlaySetServer } from '../src/backend/server';
+import { createStarBlocksServer } from '../src/backend/server';
 import { imageCatalog, imageQuote, normalizeImage, pictureModel } from '../src/backend/references';
 
-const origin = 'https://playset.example.org';
+const origin = 'https://starblocks.example.org';
 const listing = {
   id: pictureModel,
   endpoints: [
@@ -56,7 +56,7 @@ async function demo(image: () => Response, used = 0) {
   let time = 0;
   const paid: Payload[] = [];
   const keys: string[] = [];
-  const server = createPlaySetServer({
+  const server = createStarBlocksServer({
     openRouterApiKey: 'fake-dedicated',
     ledgerFile: ':memory:',
     totalBudgetCents: 10_000,
@@ -108,7 +108,7 @@ async function demo(image: () => Response, used = 0) {
     close: () => server.close(),
   };
 }
-describe('PlaySet reference images', () => {
+describe('StarBlocks reference images', () => {
   it('reserves live token prices only for supported 2K output and reference counts', async () => {
     const data = await imageCatalog(async () => Response.json(listing));
     expect(imageQuote(data, '16:9', 0)).toEqual({ cents: 39 });

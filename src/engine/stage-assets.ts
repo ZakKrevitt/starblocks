@@ -91,7 +91,7 @@ const plainParts: Partial<Record<Asset, Part[]>> = {
 };
 // A namespaced key keeps library shapes distinct from similarly named WorldShop assets.
 export function assetParts(key: string, w: number, d: number, h: number, plain = false): Part[] | undefined {
-  if (!key.startsWith('playset_')) return;
+  if (!key.startsWith('starblocks_')) return;
   const name = key.slice(8);
   if (!Object.hasOwn(ASSETS, name)) return;
   const a = ASSETS[name as Asset];

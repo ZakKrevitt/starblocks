@@ -40,9 +40,9 @@ const getOut = (files, ext) => files.find((f) => f.path.endsWith(ext)).text;
 const appJs = getOut(standalone.outputFiles, '.js');
 const appCss = 'html,body,#root{margin:0;height:100dvh;}' + getOut(standalone.outputFiles, '.css');
 const html =
-  '<!doctype html><html lang="en" data-theme="dark" data-accent="blue"><meta charset="utf-8"><title>PlaySet | 3D shot builder</title><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Build a miniature 3D set, direct your character and render shots with OpenRouter."><link rel="icon" href="data:,"><style>' +
+  '<!doctype html><html lang="en" data-theme="dark" data-accent="blue"><meta charset="utf-8"><title>StarBlocks | 3D shot builder</title><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Build a miniature 3D set, direct your character and render shots with OpenRouter."><link rel="icon" href="data:,"><style>' +
   appCss +
-  '</style><body><div id="root"></div><noscript>Enable JavaScript to use PlaySet.</noscript><script>' +
+  '</style><body><div id="root"></div><noscript>Enable JavaScript to use StarBlocks.</noscript><script>' +
   appJs.replace(/<\/script/gi, '<\\/script') +
   '</script></body></html>';
 

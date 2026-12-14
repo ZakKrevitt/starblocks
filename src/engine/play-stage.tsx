@@ -7,7 +7,7 @@ import { joystick } from './play';
 import { PlayEngine, type EngineStatus, type PlayCharacter, type PlayWorld } from './play-engine';
 import styles from './play.module.css';
 
-// PlaySet stage view: the engine's canvas, a loading or error line over it, and on touch screens a
+// StarBlocks stage view: the engine's canvas, a loading or error line over it, and on touch screens a
 // joystick (left thumb) and a jump button (right thumb). Dragging anywhere else turns the camera.
 
 /** The controls, said once for keys and once for touch. The engine also reads a connected gamepad. */
@@ -16,7 +16,7 @@ export const CONTROLS = {
   touch: 'The stick moves, drag to look, Jump jumps. A gamepad works too.',
 } as const;
 export const IN_CONTROL = "You're in control. Walk around, then press Record to film.";
-const HINT_KEY = 'playset.hint-dismissed';
+const HINT_KEY = 'starblocks.hint-dismissed';
 
 export type PlayStageProps = {
   world: PlayWorld | null;
@@ -26,7 +26,7 @@ export type PlayStageProps = {
   onEngine?: (engine: PlayEngine | null) => void;
   /** What is on the stage, by name, for people (the label) and for checks (data attributes). */
   names?: { world: string; character: string };
-  /** Open on a Play button and the controls, then a one-time hint (PlaySet; not shared links). */
+  /** Open on a Play button and the controls, then a one-time hint (StarBlocks; not shared links). */
   guide?: boolean;
   playing?: boolean;
   paused?: boolean;

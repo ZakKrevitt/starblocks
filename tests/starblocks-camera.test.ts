@@ -10,7 +10,7 @@ import { drawCodeWorld } from '../src/engine/plan-world';
 const room = { width: 22, height: 8, depth: 32 };
 const project = (view: SetCamera, x: number, y: number, z: number) => new THREE.Vector3(x, y, z).project(view.lens);
 
-describe('PlaySet placement cameras', () => {
+describe('StarBlocks placement cameras', () => {
   it('looks vertically down, with the entrance at the bottom and no parallax', () => {
     const v = new SetCamera('top', room);
     v.resize(16 / 9);

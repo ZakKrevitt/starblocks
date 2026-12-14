@@ -88,7 +88,7 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
             <ChevronDown size={16} strokeWidth={1.75} aria-hidden="true" />
           </SelectPrimitive.Icon>
         </SelectPrimitive.Trigger>
-        <SelectPrimitive.Portal container={fieldRef.current?.closest('.playset-root') as HTMLElement | undefined}>
+        <SelectPrimitive.Portal container={fieldRef.current?.closest('.starblocks-root') as HTMLElement | undefined}>
           <SelectPrimitive.Content
             className={compact ? `${styles.content} ${styles.contentFit}` : styles.content}
             position="popper"

@@ -80,23 +80,23 @@ type PersistedJob = {
 
 type Encoded = { raw: Buffer; gzip?: Buffer; br?: Buffer };
 
-export type PlaySetServerConfig = {
-  /** OpenRouter API key. Leave blank to run PlaySet in 3D-only mode without AI rendering. */
+export type StarBlocksServerConfig = {
+  /** OpenRouter API key. Leave blank to run StarBlocks in 3D-only mode without AI rendering. */
   openRouterApiKey?: string;
-  /** Primary browser origin allowed to call POST routes (for example "http://localhost:3000" or "https://playset.example.com"). */
+  /** Primary browser origin allowed to call POST routes (for example "http://localhost:3000" or "https://starblocks.example.com"). */
   origin: string;
   /** Optional extra allowed browser origins. Loopback aliases (localhost <-> 127.0.0.1) are added automatically for local dev. */
   allowedOrigins?: string[];
   /**
    * Optional public HTTPS origin where OpenRouter can fetch temporary reference files (/ref/<hash>).
-   * When omitted (such as on localhost), PlaySet inlines storyboard stills and guide clips as base64 data URLs automatically.
+   * When omitted (such as on localhost), StarBlocks inlines storyboard stills and guide clips as base64 data URLs automatically.
    */
   publicOrigin?: string;
   /** SQLite ledger path for crash-safe job recovery, spend tracking, and optional per-user quotas. Defaults to ":memory:". */
   ledgerFile?: string;
-  /** Optional built single-page HTML buffer served on GET /. Omit when mounting createPlaySetHandler as an API-only backend. */
+  /** Optional built single-page HTML buffer served on GET /. Omit when mounting createStarBlocksHandler as an API-only backend. */
   page?: Buffer;
-  /** Optional API mount prefix (for example "/api/playset") stripped automatically by createPlaySetHandler. */
+  /** Optional API mount prefix (for example "/api/starblocks") stripped automatically by createStarBlocksHandler. */
   basePath?: string;
   /** Trust the rightmost X-Forwarded-For entry (enable only behind a trusted reverse proxy). Defaults to false. */
   trustProxy?: boolean;
@@ -118,7 +118,7 @@ export type PlaySetServerConfig = {
   now?: () => number;
 };
 
-export type PlaySetHandler = {
+export type StarBlocksHandler = {
   /** Handle an incoming HTTP request. Resolves to true when handled, or false when outside basePath. */
   handle: (req: IncomingMessage, res: ServerResponse) => Promise<boolean>;
   /** Stop background sweep timers, abort pending polls, and close the SQLite ledger. */
@@ -275,7 +275,7 @@ export class Spend {
     opts?: { secureCookie?: boolean; totalBudgetCents?: number; maxPriceCents?: number },
   ) {
     this.secureCookie = opts?.secureCookie ?? true;
-    this.cookieName = this.secureCookie ? '__Host-playset-quota' : 'playset-quota';
+    this.cookieName = this.secureCookie ? '__Host-starblocks-quota' : 'starblocks-quota';
     this.totalBudgetCents = opts?.totalBudgetCents ?? Infinity;
     this.maxPriceCents = opts?.maxPriceCents ?? DEFAULT_MAX_PRICE_CENTS;
     this.db = new DatabaseSync(file);
@@ -606,10 +606,10 @@ function media(req: IncomingMessage, res: ServerResponse, data: Buffer, type = '
 }
 
 /**
- * Creates a mountable PlaySet HTTP request handler (for Express, Fastify, Node http, or Next.js sidecars).
+ * Creates a mountable StarBlocks HTTP request handler (for Express, Fastify, Node http, or Next.js sidecars).
  * Works locally with your own OpenRouter key and optional SQLite persistence.
  */
-export function createPlaySetHandler(config: PlaySetServerConfig): PlaySetHandler {
+export function createStarBlocksHandler(config: StarBlocksServerConfig): StarBlocksHandler {
   const key = (config.openRouterApiKey ?? '').trim();
   const origin = config.origin.trim().replace(/\/+$/, '');
   const allowedOrigins = buildAllowedOrigins(origin, config.allowedOrigins);
@@ -1388,10 +1388,10 @@ export function createPlaySetHandler(config: PlaySetServerConfig): PlaySetHandle
 }
 
 /**
- * Creates a standalone Node HTTP server running PlaySet (UI + API).
+ * Creates a standalone Node HTTP server running StarBlocks (UI + API).
  */
-export function createPlaySetServer(config: PlaySetServerConfig): Server {
-  const handler = createPlaySetHandler(config);
+export function createStarBlocksServer(config: StarBlocksServerConfig): Server {
+  const handler = createStarBlocksHandler(config);
   const server = createServer({ requestTimeout: 35_000, headersTimeout: 10_000 }, (req, res) => {
     handler.handle(req, res).catch(() => {
       if (!res.headersSent) {

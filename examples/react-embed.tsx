@@ -1,17 +1,17 @@
 'use client';
 
-import { PlaySetEditor } from 'playset';
-import 'playset/styles.css';
+import { StarBlocksEditor } from 'starblocks';
+import 'starblocks/styles.css';
 
 /**
- * Full PlaySet studio embedded inside an existing React or Next.js page.
- * Pair this with createPlaySetHandler({ basePath: '/api/playset', ... }) on your server.
+ * Full StarBlocks studio embedded inside an existing React or Next.js page.
+ * Pair this with createStarBlocksHandler({ basePath: '/api/starblocks', ... }) on your server.
  */
 export function EmbeddedStudio() {
   return (
     <div style={{ height: '100vh' }}>
-      <PlaySetEditor
-        apiBase="/api/playset"
+      <StarBlocksEditor
+        apiBase="/api/starblocks"
         defaultTheme="dark"
         onClipReady={(clip) => {
           console.log('Recorded 3D take:', clip.seconds, 'seconds', clip.ext);
@@ -31,7 +31,7 @@ export function EmbeddedStudio() {
 export function ThreeDOnlyStudio() {
   return (
     <div style={{ height: '800px' }}>
-      <PlaySetEditor
+      <StarBlocksEditor
         apiBase={null}
         onClipReady={(clip) => {
           console.log('Local take ready for custom pipeline:', clip.blob.size, 'bytes');

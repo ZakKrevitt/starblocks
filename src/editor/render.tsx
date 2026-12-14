@@ -104,7 +104,7 @@ export function Render({
       : apiBase === null
         ? 'AI rendering is disabled in 3D-only mode. Download your take or configure apiBase.'
         : location.protocol === 'file:'
-          ? 'Run the PlaySet server to enable OpenRouter rendering. You can still download your take.'
+          ? 'Run the StarBlocks server to enable OpenRouter rendering. You can still download your take.'
           : !quote
             ? 'Checking render availability…'
             : overLimit
@@ -151,7 +151,7 @@ export function Render({
           <>
             <video src={movie.url} controls playsInline aria-label="Finished video" />
             <div className="line">
-              <a className="action" href={movie.url} download="playset-final.mp4">
+              <a className="action" href={movie.url} download="starblocks-final.mp4">
                 <Download size={16} /> Download video
               </a>
               <button
@@ -270,7 +270,7 @@ export function Render({
                             (shot ? 'three frames.' : 'the full take.') +
                             ' Download within 30 minutes.'
                           : shot
-                            ? 'PlaySet sends three stills from your upload and your notes to OpenRouter and Alibaba. Download within 30 minutes.'
+                            ? 'StarBlocks sends three stills from your upload and your notes to OpenRouter and Alibaba. Download within 30 minutes.'
                             : 'Rendering sends the clip and prompt to OpenRouter and Alibaba. Download your result within 30 minutes.'))}
             </p>
             {quote?.error && !pending && !cached && !resume ? (
